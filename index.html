@@ -217,6 +217,30 @@ footer .out a{color:var(--soft);text-decoration:none;border-bottom:1px solid #f2
  html{scroll-behavior:auto}
  *,*:before,*:after{transition:none!important;animation:none!important}
 }
+
+/* Dec 23 pass: readable labels, thumb-size links, headings that stay in their column, less dead black */
+.label,.st,.status,th{font-size:13px}
+.big{line-height:.97}
+.approach .big{font-size:clamp(42px,4.5vw,74px)}
+.contact .big{font-size:clamp(44px,5.2vw,86px)}
+.show-head .big,.career-wrap .big{font-size:clamp(42px,3.9vw,62px);line-height:.94}
+.section{padding-top:12vh;padding-bottom:12vh}
+.contact{padding-top:46vh}
+.lede,.term,.note,.help,.cue .where,.credit .mono,footer{color:#adafbb}
+.credit p:empty{display:none}
+.cue .links{gap:2px 24px;margin-top:10px}
+.cue .links a,.direct a,.wordmark,.booth nav a,footer .out a,.write{display:inline-flex;align-items:center;min-height:44px}
+.cue .links a,.direct a,footer .out a,.booth nav a{border-bottom:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:#2bd67b99}
+.cue .links a:after{margin-left:.35em}
+.booth{padding-top:8px;padding-bottom:8px}
+@media (max-width:350px){.big,.contact .big{font-size:38px!important}}
+@media (max-width:640px){
+ .section{padding-top:9vh;padding-bottom:9vh}
+ .contact{padding-top:40vh}
+ .cue .body{grid-column:1/-1}
+ .big,.show-head .big,.career-wrap .big{font-size:clamp(42px,12vw,54px)}
+ .booth{padding:6px 20px}
+}
 </style><link rel="stylesheet" href="contact-draft.css"></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="booth" id="booth">
@@ -235,8 +259,7 @@ footer .out a{color:var(--soft);text-decoration:none;border-bottom:1px solid #f2
   <h2>Ideas become <em>places.</em></h2>
   <p class="ident"><b>Founder and Principal, Maven Collective.</b><span class="mono">Since March 2026</span></p>
   <p class="disciplines"><span>Experiential strategy</span><span>Creative leadership</span><span>Production, all the way through</span></p>
-  <a class="take" href="#work" id="take"><i class="lamp g"></i>Take the first cue</a>
-  <p class="credit-line mono">Cue light rendered in Blender for this site.</p>
+  <a class="take" href="#work" id="take"><i class="lamp g"></i>See the work</a>
  </div>
 </section>
 
@@ -309,10 +332,10 @@ footer .out a{color:var(--soft);text-decoration:none;border-bottom:1px solid #f2
    <div class="credit"><span class="mono">2012 to 2014</span><div><h3>Qples</h3><p class="role">Director of Marketing and Events</p></div><p>Led the app’s UX and UI concept and development through launch, and built the customer support function</p></div>
    <div class="credit"><span class="mono">2009 to 2012</span><div><h3>Canonball Creative</h3><p class="role">Head of Projects and Client Services</p></div><p></p></div>
    <div class="credit"><span class="mono">2005 to 2008</span><div><h3>Gulf States Toyota</h3><p class="role">Events and Marketing Manager</p></div><p>Regional experiential programs across five states</p></div>
-   <div class="credit"><span class="mono">SXSW</span><div><h3>WAVE XR launch</h3><p class="role">Executive Producer</p></div><p>Year not confirmed</p></div>
+   <div class="credit"><span class="mono">Also</span><div><h3>WAVE XR launch</h3><p class="role">Executive Producer</p></div><p>Launch at SXSW, Austin</p></div>
   </div>
  </div>
- <p class="note">Career dates and roles: <a href="https://www.linkedin.com/in/caleyarborough/details/experience/" target="_blank" rel="noopener">Cale’s public experience record</a>. WAVE XR launch is supported by Gordon’s firsthand knowledge; year unconfirmed.</p>
+ <p class="note">Career dates and roles: <a href="https://www.linkedin.com/in/caleyarborough/details/experience/" target="_blank" rel="noopener">Cale’s public experience record</a>. WAVE XR credit: Gordon Bellamy.</p>
 </section>
 
 <section class="section contact" id="contact" data-note="Contact">
@@ -336,7 +359,7 @@ footer .out a{color:var(--soft);text-decoration:none;border-bottom:1px solid #f2
 </section>
 
 <section class="section archive" id="gryphus-sheet"><details><summary><i class="lamp g"></i>From the archive: Gryphus 2026 show sheet <b>Run of show</b></summary>
- <div class="archive-inner"><div><h2 class="big">Nine acts.<br>Ten sets.<br>Three days together.</h2><p class="meta">April 24 to 26, 2026, Flat Rock Ranch, Comfort, Texas. Executive Producer: Cale Yarborough.</p><p class="note">Transcribed from Gordon’s photograph of the 2026 schedule sign. Delvon Lamarr Organ Trio played twice. The sign itself misprinted the year at the top.</p></div>
+ <div class="archive-inner"><div><h2 class="big">Nine acts.<br>Ten sets.<br>Three days together.</h2><p class="meta">April 24 to 26, 2026, Flat Rock Ranch, Comfort, Texas. Executive Producer: Cale Yarborough.</p><p class="note">Transcribed from Gordon’s photograph of the 2026 schedule sign. Delvon Lamarr Organ Trio played twice.</p></div>
  <table>
   <thead><tr><th scope="col">Day</th><th scope="col">Call</th><th scope="col">Set</th></tr></thead>
   <tbody>
@@ -355,7 +378,7 @@ footer .out a{color:var(--soft);text-decoration:none;border-bottom:1px solid #f2
 
 <footer>
  <div><a class="fname" href="#top">Cale Yarborough <span aria-hidden="true">↑</span></a><p>Texas, to wherever the idea takes us.</p></div>
- <div class="out"><a href="experience.html">Explore Cale’s other side ↗</a><a href="for-cale/">Gordon’s invitation ↗</a><p>A gift concept from Gordon’s team.<br>Illustration is labeled; real work is credited.</p><div id="professional-review" data-notes-dock aria-label="Optional design feedback"></div></div>
+ <div class="out"><a href="experience.html">Explore Cale’s other side ↗</a><a href="for-cale/">Gordon’s invitation ↗</a><p>A gift concept from Gordon’s team.<br>The cue light is an illustration, rendered in Blender. The work is real and credited.</p><div id="professional-review" data-notes-dock aria-label="Optional design feedback"></div></div>
 </footer>
 <script>window.NOTES_CONFIG={site:"cale-professional-20261004",title:"Cale professional: Calling the Show",version:"Calling the Show, December 2026",label:"Notes for Gordon"};</script>
 <script src="notes.js"></script><script src="pro.js"></script><script src="contact-draft.js"></script>
@@ -373,7 +396,9 @@ footer .out a{color:var(--soft);text-decoration:none;border-bottom:1px solid #f2
   hero.classList.toggle('called',y>h*.22);
   const line=innerHeight*.62;let current=null;
   cues.forEach(c=>{const r=c.getBoundingClientRect();if(r.top<line){c.classList.add('live');current=c}});
-  if(current){if(current!==last){setStatus(current.dataset.cue,'Go',true);last=current}}
+  const later=[['contact','Your cue'],['career','Crew history'],['approach','The approach']].find(([id])=>document.getElementById(id).getBoundingClientRect().top<line);
+  if(later){if(last!==later[0]){setStatus(later[1],later[0]==='contact'?'Go':'',true);last=later[0]}}
+  else if(current){if(current!==last){setStatus(current.dataset.cue,'Go',true);last=current}}
   else if(y>h*.22){if(last!=='hero'){setStatus('Q1','Standby',false);last='hero'}}
   else if(last!=='top'){setStatus('House to half','Standby',false);last='top'}
  }
