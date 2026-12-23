@@ -1,36 +1,384 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Cale Yarborough: Ideas become places</title><meta name="description" content="Cale Yarborough, Founder & Principal of Maven Collective since March 2026. Experiential strategy, creative leadership and production."><meta property="og:title" content="Cale Yarborough: Ideas become places"><meta property="og:image" content="art/pro/stage-maquette.webp"><link rel="stylesheet" href="pro.css"><link rel="preload" href="fonts/Satoshi-Variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="contact-draft.css"></head><body>
+<!doctype html>
+<!-- STYLE: Calling the Show (stage manager's calling script in blackout, one Blender cue light, condensed grotesk calls over monospace cue numbers) | WHY: every live experience Cale has produced runs on a calling script, standby then go, so the producer's own booth is the truest frame for his work | ALT: Spike Marks, a top-down stage floor at load-in with his name on gaff tape -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Cale Yarborough: Standby. Go.</title>
+<meta name="description" content="Cale Yarborough, Founder and Principal of Maven Collective since March 2026. Experiential strategy, creative leadership and production.">
+<meta property="og:title" content="Cale Yarborough: Ideas become places">
+<meta property="og:image" content="art/cue/standby-wide.jpg">
+<meta name="theme-color" content="#050506">
+<link rel="preload" href="fonts/Satoshi-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Satoshi;src:url(fonts/Satoshi-Variable.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--black:#050506;--ink:#f2f1ee;--soft:#cfcdc8;--dim:#9a9caa;--faint:#82859a;--red:#ff3b24;--red-off:#3a0f0a;--green:#2bd67b;--green-off:#0b2a19;--paper:#c9d3ea;--line:#24252c;
+--call:"Avenir Next Condensed","Avenir Next","Arial Narrow","Helvetica Neue",sans-serif;--mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--black);color:var(--ink);font:17px/1.55 Satoshi,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.mono{font-family:var(--mono);letter-spacing:.02em}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:var(--black);padding:10px 14px;z-index:99}
+.skip:focus{left:12px}
+.lamp{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none;background:var(--red-off);border:1px solid var(--red)}
+.lamp.on{background:var(--red);box-shadow:0 0 16px var(--red)}
+.lamp.g{background:var(--green-off);border-color:var(--green)}
+.lamp.g.on{background:var(--green);box-shadow:0 0 16px var(--green)}
+
+/* header: the booth */
+.booth{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 5vw;background:linear-gradient(#050506f2,#05050600);transition:background .3s}
+.booth.solid{background:#050506ee;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.wordmark{font:800 22px/1 var(--call);text-decoration:none;letter-spacing:.01em}
+.status{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--dim);text-transform:uppercase}
+.status b{color:var(--ink);font-weight:600}
+.booth nav{display:flex;gap:26px;font-size:15px}
+.booth nav a{text-decoration:none;color:var(--soft);padding:4px 0;border-bottom:1px solid transparent}
+.booth nav a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.booth nav .talk{color:var(--ink);border-bottom-color:#f2f1ee66}
+
+/* hero: standby */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;align-items:end;padding:120px 5vw 9vh;overflow:hidden;isolation:isolate}
+.hero picture,.hero .shot{position:absolute;inset:0;z-index:-2}
+.hero picture img{width:100%;height:100%;object-fit:cover;object-position:72% 50%}
+.hero .go-shot{opacity:0;transition:opacity .9s ease}
+.hero.called .go-shot{opacity:1}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#050506 0%,#050506d9 30%,#05050600 62%),linear-gradient(0deg,#050506 0%,#05050600 30%)}
+.call{max-width:900px}
+.cue-word{display:flex;align-items:center;gap:12px;font-size:14px;text-transform:uppercase;color:var(--red)}
+.cue-word .go-text{display:none;color:var(--green)}
+.hero.called .cue-word .sby-text{display:none}
+.hero.called .cue-word .go-text{display:inline}
+.hero.called .cue-word .lamp{background:var(--green);border-color:var(--green);box-shadow:0 0 16px var(--green)}
+.hero h1{font:800 clamp(66px,11vw,178px)/.84 var(--call);letter-spacing:-.012em;margin:20px 0 18px}
+.hero h2{font:600 clamp(28px,3.4vw,50px)/1.02 var(--call);color:var(--paper);margin-bottom:22px}
+.hero h2 em{font-style:normal;color:var(--ink)}
+.ident{font-size:clamp(17px,1.45vw,20px);color:var(--soft);max-width:38ch}
+.ident b{color:var(--ink);font-weight:700}
+.ident .mono{display:block;font-size:13px;color:var(--dim);margin-top:6px}
+.disciplines{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font-size:15px;color:var(--soft)}
+.disciplines span:before{content:"";display:inline-block;width:6px;height:6px;margin-right:9px;vertical-align:2px;background:var(--paper);opacity:.5}
+.take{display:inline-flex;align-items:center;gap:12px;margin-top:34px;font:700 18px Satoshi,sans-serif;text-decoration:none;padding:12px 0;border-bottom:1px solid #f2f1ee55}
+.take:hover .lamp{background:var(--green);box-shadow:0 0 16px var(--green)}
+.credit-line{margin-top:44px;font-size:11px;color:var(--faint)}
+
+/* sections */
+.section{padding:15vh 5vw;border-top:1px solid var(--line)}
+.label{font-size:12px;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.big{font:800 clamp(44px,5.4vw,88px)/.9 var(--call);letter-spacing:-.005em}
+.lede{color:var(--dim);margin-top:20px;max-width:36ch}
+.note{font-size:14px;color:var(--faint);max-width:70ch;margin-top:40px}
+.note a{color:var(--dim)}
+
+/* the show: cues */
+.show{display:grid;grid-template-columns:minmax(240px,1fr) 2.6fr;gap:5vw;align-items:start}
+.show-head{position:sticky;top:110px}
+.cues{list-style:none;border-top:1px solid #2c2d35}
+.cue{display:grid;grid-template-columns:76px 1fr 84px;gap:8px 26px;padding:42px 0 46px;border-bottom:1px solid #2c2d35;position:relative}
+.cue:before{content:"";position:absolute;left:-30px;top:0;bottom:0;width:3px;background:var(--green);transform:scaleY(0);transform-origin:top;transition:transform .6s ease}
+.cue.live:before{transform:scaleY(1)}
+.cue .body{grid-column:2/3}
+.cue .q{grid-row:1/3;font-size:15px;color:var(--red);padding-top:8px;transition:color .4s}
+.cue.live .q{color:var(--green)}
+.cue .yr{display:block;color:var(--faint);font-size:13px;margin-top:4px}
+.cue h3{font:700 clamp(30px,3vw,46px)/1 var(--call);color:var(--soft);transition:color .4s}
+.cue.live h3{color:var(--ink)}
+.cue .where{display:block;font:500 15px Satoshi,sans-serif;color:var(--dim);margin-top:8px}
+.cue h4{font:700 17px Satoshi,sans-serif;margin:20px 0 8px;color:var(--paper)}
+.cue p{color:var(--soft);max-width:62ch}
+.cue .links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:16px;font-size:15px}
+.cue .links a{text-decoration:none;border-bottom:1px solid #2bd67b88;padding-bottom:1px}
+.cue .links a:after{content:" ↗";color:var(--dim)}
+.cue .links a[href^="#"]:after{content:" ↓"}
+.cue .links a:hover{border-bottom-color:var(--green)}
+.st{justify-self:end;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);padding-top:10px;text-transform:uppercase;height:max-content}
+.st .gw{display:none}
+.cue.live .st{color:var(--green)}
+.cue.live .st .sw{display:none}.cue.live .st .gw{display:inline}
+.cue.live .st .lamp{background:var(--green);border-color:var(--green);box-shadow:0 0 14px var(--green)}
+.evidence{margin-top:24px;max-width:420px}
+.evidence img{border:1px solid var(--line);filter:grayscale(.15) contrast(1.05)}
+.evidence figcaption{font-size:13px;color:var(--faint);margin-top:8px}
+
+/* approach: warning, standby, go */
+.approach{display:grid;grid-template-columns:1fr 1.4fr;gap:6vw;align-items:start}
+.calls{list-style:none;border-left:1px solid #2c2d35}
+.calls li{display:grid;grid-template-columns:120px 1fr;gap:22px;padding:30px 0 30px 28px;border-bottom:1px solid var(--line)}
+.calls li:last-child{border-bottom:0}
+.calls .word{display:flex;align-items:center;gap:10px;font-size:13px;text-transform:uppercase;padding-top:6px}
+.calls .w1{color:#ffb14a}.calls .w1 .lamp{background:#ffb14a;border-color:#ffb14a;box-shadow:0 0 12px #ffb14a99}
+.calls .w2{color:var(--red)}.calls .w3{color:var(--green)}
+.calls h3{font:700 clamp(26px,2.4vw,36px)/1.04 var(--call);margin-bottom:8px}
+.calls p{color:var(--soft);max-width:48ch}
+.term{margin-top:26px;color:var(--dim);max-width:40ch;font-size:15px}
+
+/* the friend */
+.human{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;background:#08080a}
+.human figure img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:saturate(.9)}
+.human figcaption{font-size:14px;color:var(--dim);margin-top:10px}
+.human p{color:var(--soft);max-width:44ch;margin-top:22px}
+.keepsake{margin-top:34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.keepsake summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;display:flex;align-items:center;gap:12px}
+.keepsake summary::-webkit-details-marker{display:none}
+.keepsake[open] summary .lamp{background:var(--green);border-color:var(--green);box-shadow:0 0 14px var(--green)}
+.keepsake .inner{display:grid;grid-template-columns:150px 1fr;gap:22px;padding:0 0 22px;align-items:center}
+.keepsake .inner p{margin:0}
+.keepsake blockquote{font:700 24px/1.1 var(--call);color:var(--ink);margin-top:8px}
+
+/* career: crew list */
+.career-wrap{display:grid;grid-template-columns:minmax(240px,1fr) 2.6fr;gap:5vw}
+.crew{border-top:1px solid #2c2d35}
+.credit{display:grid;grid-template-columns:150px 1fr 1.2fr;gap:6px 28px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.credit .mono{font-size:13px;color:var(--dim)}
+.credit h3{font:700 24px/1.1 var(--call)}
+.credit .role{color:var(--paper);font-size:15px;margin-top:4px}
+.credit p:not(.role){color:var(--soft);font-size:15px}
+.credit.now .mono{color:var(--green)}
+
+/* contact: go */
+.contact{position:relative;isolation:isolate;min-height:96vh;display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:end;overflow:hidden}
+.contact picture{position:absolute;inset:0 0 auto;height:62%;z-index:-2}
+.contact picture img{width:100%;height:100%;object-fit:cover;object-position:70% 42%}
+.contact:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#050506 0%,#050506 38%,#05050600 64%),linear-gradient(90deg,#050506 0%,#050506cc 40%,#05050600 75%)}
+.contact{padding-top:62vh}
+.contact .big{font-size:clamp(52px,6.4vw,104px)}
+fieldset{border:0}
+legend{font-size:13px;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.choice{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid #2c2d35;cursor:pointer;font-size:18px}
+.choice input{appearance:none;-webkit-appearance:none;width:14px;height:14px;border-radius:50%;border:1px solid var(--green);background:var(--green-off);margin:0;flex:none}
+.choice input:checked{background:var(--green);box-shadow:0 0 14px var(--green)}
+.choice:has(input:checked){color:var(--ink)}
+.choice span{color:var(--soft)}
+.choice input:checked+span{color:var(--ink);font-weight:700}
+.phase-response{color:var(--soft);margin:22px 0;min-height:3.2em;max-width:46ch}
+.write{display:inline-flex;align-items:center;gap:12px;font:800 clamp(26px,2.6vw,38px)/1 var(--call);text-decoration:none;border-bottom:2px solid var(--green);padding-bottom:6px}
+.help{font-size:14px;color:var(--faint);margin-top:12px}
+.direct{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:30px;font-size:16px}
+.direct a{text-decoration:none;border-bottom:1px solid #f2f1ee55}
+
+/* archive */
+.archive details>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px}
+.archive details>summary::-webkit-details-marker{display:none}
+.archive details>summary b{font-family:var(--mono);font-weight:500;font-size:13px;color:var(--dim)}
+.archive details[open]>summary .lamp{background:var(--green);border-color:var(--green);box-shadow:0 0 14px var(--green)}
+.archive-inner{padding-top:40px;display:grid;grid-template-columns:1fr 1.3fr;gap:5vw}
+.archive-inner .big{font-size:clamp(38px,4.4vw,68px)}
+.archive-inner .meta{color:var(--soft);margin-top:18px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;font:500 12px var(--mono);text-transform:uppercase;color:var(--dim);padding:0 12px 12px 0;border-bottom:1px solid #2c2d35}
+td{padding:13px 12px 13px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--soft)}
+td.day{font:600 14px var(--mono);color:var(--paper);white-space:nowrap}
+td.t{font:14px var(--mono);color:var(--dim);white-space:nowrap}
+td b{color:var(--ink)}
+
+/* footer */
+footer{padding:70px 5vw 90px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:5vw;font-size:15px;color:var(--dim)}
+footer .fname{font:800 30px/1 var(--call);color:var(--ink);text-decoration:none}
+footer p{margin-top:10px}
+footer .out{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+footer .out a{color:var(--soft);text-decoration:none;border-bottom:1px solid #f2f1ee33}
+
+@media (max-width:980px){
+ .booth nav a:not(.talk){display:none}
+ .show,.career-wrap,.approach,.human,.archive-inner,footer{grid-template-columns:1fr}
+ .show-head{position:static}
+ .contact{grid-template-columns:1fr;align-content:end}
+}
+@media (max-width:640px){
+ body{font-size:16px}
+ .booth{padding:14px 20px}
+ .status{display:none}
+ .hero{padding:96px 20px 6vh;min-height:100svh}
+ .hero picture img{object-position:50% 0}
+ .hero:after{background:linear-gradient(0deg,#050506 0%,#050506f2 46%,#05050600 64%)}
+ .hero h1{font-size:clamp(58px,17.5vw,92px);margin:14px 0 14px}
+ .hero h2{margin-bottom:16px}
+ .disciplines{margin-top:16px;gap:4px 18px}
+ .take{margin-top:22px}
+ .credit-line{margin-top:26px}
+ .section{padding:11vh 20px}
+ .cue{grid-template-columns:48px 1fr;padding:32px 0 36px}
+ .cue:before{left:-14px}
+ .st{grid-column:2;grid-row:1;justify-self:start;padding-top:0;margin-bottom:8px}
+ .cue .head{grid-column:2}
+ .cue .q{grid-row:1/3}
+ .cue .body{grid-column:2}
+ .calls li{grid-template-columns:1fr;gap:8px;padding:24px 0 24px 20px}
+ .credit{grid-template-columns:1fr;gap:4px}
+ .keepsake .inner{grid-template-columns:110px 1fr}
+ .contact{padding-top:46vh}
+ .contact picture{height:58%}
+ .contact picture img{object-position:50% 0}
+ .contact:after{background:linear-gradient(0deg,#050506 0%,#050506 45%,#05050600 70%)}
+ table{font-size:15px}
+ .archive details>summary b{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{transition:none!important;animation:none!important}
+}
+</style><link rel="stylesheet" href="contact-draft.css"></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><a href="#top" class="wordmark" aria-label="Cale Yarborough, home">CY<span aria-hidden="true">↗</span></a><nav aria-label="Main navigation"><a href="#work">The work</a><a href="#approach">The approach</a><a href="#contact" class="nav-contact">Let’s talk <span aria-hidden="true">↗</span></a></nav></header>
-<main id="main"><section class="hero" id="top" data-note="Opening"><div class="identity"><h1>Cale Yarborough</h1><p>Founder &amp; Principal, Maven Collective<br><span>Since March 2026</span></p></div><div class="hero-heading"><h2>Ideas become<br><em>places.</em></h2><div class="hero-copy"><p>Experiential strategy.<br>Creative leadership.<br>Production, all the way through.</p><a class="arrow-link" href="#work">Explore selected work <span aria-hidden="true">↓</span></a></div></div><figure class="hero-figure"><img src="art/pro/stage-maquette.webp" alt="An abstract architectural model with warm illuminated portals and amber walls" fetchpriority="high" width="1344" height="752"><figcaption>Possibility, in miniature. An original illustrative concept, made with Higgsfield.</figcaption><div class="art-caption" aria-hidden="true">A good idea deserves<br>a place in the world.</div></figure></section>
-<section id="work" class="work section" data-note="Selected work"><div class="section-title"><h2>Built for<br>the moment.</h2><p>Different audiences. Different worlds.<br>A throughline of people, purpose and production.</p></div><div class="project-list"><details class="project" open id="work-1"><summary><span class="project-num">01</span><span class="project-name">EFC Rome 2025<small>Rome, Italy</small></span><span class="project-year">2025</span><span class="plus" aria-hidden="true"></span></summary><div class="project-body"><div><h3>Lead producer for The Friedkin Group</h3><p>Two nights around the 2025 European Club Association General Assembly. Cale led partner selection, strategy, creative development and end-to-end production: the opening at Villa Miani, where the new European Football Clubs identity was revealed, and the closing at the Baths of Caracalla with Damiano David. Event delivery by STS Communication; lighting design by Sergio Cattaneo.</p><p class="links"><a href="https://www.efcfootball.com/en/news/we-are-efc">EFC launch</a><a href="https://glp.de/en/news/news-stories/90-glp-impression-x5-ip-maxx-light-the-baths-of-caracalla-at-the-general-assembly-of-the-european-football-clubs-in-rome">The production, by GLP</a><a href="https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MDc2OTM3NjI0MDg5MTAw">Cale's Rome highlight</a></p></div></div></details><details class="project"  id="work-2"><summary><span class="project-num">02</span><span class="project-name">Mr. Mercedes Immersive Experience<small>San Diego Comic-Con</small></span><span class="project-year">2018</span><span class="plus" aria-hidden="true"></span></summary><div class="project-body"><div><h3>Executive producer at Alchemy</h3><p>A VR escape room, a custom AR adventure and a 6,000-plus square foot set built with the show's real props. The project, by Double A Labs for AT&amp;T Audience Network, was an Adweek Experiential Awards finalist (2019).</p><p class="links"><a href="https://www.adweek.com/creativity/adweek-announces-finalists-in-its-inaugural-adweek-experiential-awards/">Adweek finalists</a></p></div></div></details><details class="project"  id="work-3"><summary><span class="project-num">03</span><span class="project-name">Twitch x Reddit IRL<small>SXSW, Austin</small></span><span class="project-year">2017</span><span class="plus" aria-hidden="true"></span></summary><div class="project-body"><div><h3>Producer at Alchemy</h3><p>Four days of music, gaming, AMAs and livestreams. Cale produced the venue, talent, experience, staging, AV, security, livestream and sponsors. Artists on the program included Snoop Dogg, Grandmaster Flash and A$AP Mob.</p><p class="links"><a href="https://blog.twitch.tv/en/2017/03/10/twitch-and-reddit-join-forces-for-sxsw-4af57ee66419/">Twitch announcement</a><a href="https://redditinc.com/news/reddits-heading-to-sxsw">Reddit announcement</a></p></div></div></details><details class="project"  id="work-4"><summary><span class="project-num">04</span><span class="project-name">IBM Cognitive Studio<small>SXSW, Austin</small></span><span class="project-year">2016</span><span class="plus" aria-hidden="true"></span></summary><div class="project-body"><div><h3>Producer at George P. Johnson, for IBM</h3><p>A restaurant turned into nine places to meet Watson: apps, games, VR cycling and mixology. 9,210 visitors, reported by GPJ.</p><p class="links"><a href="https://www.gpj.com/case-study/the-ibm-cognitive-studio-at-sxsw/">GPJ case study</a></p></div></div></details><details class="project"  id="work-5"><summary><span class="project-num">05</span><span class="project-name">Gryphus Music Festival<small>Comfort, Texas</small></span><span class="project-year">2026</span><span class="plus" aria-hidden="true"></span></summary><div class="project-body"><div><h3>Executive Producer</h3><p>A friend’s ranch party became a three-day gathering in the Hill Country. The 2026 program brought together nine acts and ten sets, with music, food, camping and outdoor experiences.</p><p class="links"><a href="#gryphus-sheet">The 2026 show sheet</a></p></div><figure class="evidence"><img src="art/real/schedule-2026.jpg" alt="Gordon’s photograph of the actual Gryphus 2026 schedule sign" loading="lazy"><figcaption>The real 2026 schedule sign. Photo: Gordon Bellamy.</figcaption></figure></div></details></div><p class="source-note">Roles are drawn from <a href="https://www.linkedin.com/in/caleyarborough/" target="_blank" rel="noopener">Cale’s public profile</a>. Each project links to its own evidence. These are team achievements, with Cale’s role stated alongside the work.</p></section>
-<section class="approach section" id="approach" data-note="Approach"><div class="approach-title"><p class="plain-label">The approach</p><h2>The right people.<br>The whole picture.</h2></div><div class="approach-grid"><div class="approach-art"><img src="art/pro/production-layers.webp" alt="Three architectural model layers representing strategy, team and production" loading="lazy" width="960" height="800"><p class="image-note">An original spatial study of the production process, made in Blender.</p></div><div class="phases"><article><span>1</span><div><h3>Start with the why.</h3><p>What should someone feel, do or remember? Shape the strategy and the experience around that.</p></div></article><article><span>2</span><div><h3>Build the collective.</h3><p>Bring the right creative, technical and production people into the room. Give them a clear direction and the room to do good work.</p></div></article><article><span>3</span><div><h3>Hold it together.</h3><p>Connect the big idea to the small details: show flow, partners, budgets, operations and the moment it all becomes live.</p></div></article></div></div></section>
-<section class="human section" data-note="Gryphus and friendship"><div class="human-photo"><img src="art/real/gordon-and-cale-2026.webp" alt="Gordon and Cale together at Gryphus in 2026" loading="lazy"><p>Gordon and Cale at Gryphus, 2026.</p></div><div class="human-text"><p class="plain-label">The people are the point.</p><h2>Some things<br>start with<br>a friend.</h2><p>Gryphus is one of them. A gathering in the Hill Country, built around music, the outdoors and being there together.</p><details class="keepsake"><summary>Open a little piece of Gryphus <span aria-hidden="true">↗</span></summary><div><img src="art/real/cale-2027-mark.jpg" alt="Cale’s Gryphus mark, a bird passing across an orange sun" loading="lazy"><p>Cale’s own mark for Gryphus 2027.<br>“Ride the hills. Hear the music.”</p><p><a href="#gryphus-sheet">See the 2026 show sheet ↓</a></p></div></details></div></section>
-<section class="career section" data-note="Career"><div class="section-title"><h2>A practiced<br>perspective.</h2><p>Experience across creative production,<br>brand experiences and operations.</p></div><details class="career-open"><summary>Explore the career timeline <span aria-hidden="true">+</span></summary><div class="credits">
-    <div class="credit"><span class="mono">2026 to now</span><div><h3>Maven Collective</h3><p class="role">Founder &amp; Principal</p></div><p></p></div>
-    <div class="credit"><span class="mono">2023 to 2026</span><div><h3>The Friedkin Group</h3><p class="role">Senior Manager, Special Projects; then Director of Operations</p></div><p>EFC Rome 2025, among special projects</p></div>
-    <div class="credit"><span class="mono">2022 to 2023</span><div><h3>Forefront Networks</h3><p class="role">VP, Experiential Services</p></div><p>Selected programs from his portfolio: Austin Trail of Lights, UT Bevo Blvd., Austin Gamblers Fan Fest, Live in the Vineyard, Elevation Beaver Creek, Saucony House, Lucchese</p></div>
-    <div class="credit"><span class="mono">2021 to 2022</span><div><h3>PRA</h3><p class="role">Regional Director of Events</p></div><p></p></div>
-    <div class="credit"><span class="mono">2017 to 2021</span><div><h3>Alchemy</h3><p class="role">Senior Producer</p></div><p>Mr. Mercedes at Comic-Con; Twitch x Reddit IRL at SXSW</p></div>
-    <div class="credit"><span class="mono">2014 to 2017</span><div><h3>George P. Johnson</h3><p class="role">Producer, Integrated Experience Marketing</p></div><p>IBM Cognitive Studio at SXSW; <a href="https://www.gpj.com/case-study/tedibm/">TED@IBM</a> (October 2015)</p></div>
-    <div class="credit"><span class="mono">2012 to 2014</span><div><h3>Qples</h3><p class="role">Director of Marketing and Events</p></div><p>Led the app's UX and UI concept and development through launch, and built the customer support function</p></div>
-    <div class="credit"><span class="mono">2009 to 2012</span><div><h3>Canonball Creative</h3><p class="role">Head of Projects and Client Services</p></div><p></p></div>
-    <div class="credit"><span class="mono">2005 to 2008</span><div><h3>Gulf States Toyota</h3><p class="role">Events and Marketing Manager</p></div><p>Regional experiential programs across five states</p></div>
-    <div class="credit"><span class="mono">SXSW</span><div><h3>WAVE XR launch</h3><p class="role">Executive Producer</p></div><p>Year not confirmed</p></div>
-  </div></details><p class="source-note">Career dates and roles: <a href="https://www.linkedin.com/in/caleyarborough/details/experience/" target="_blank" rel="noopener">Cale’s public experience record</a>. WAVE XR launch is supported by Gordon’s firsthand knowledge; year unconfirmed.</p></section>
-<section class="contact section" id="contact" data-note="Contact"><div class="contact-intro"><p class="plain-label">Start a conversation</p><h2>What are<br>you imagining?</h2><p>An early idea is a perfectly good place to start.</p></div><div class="inquiry"><fieldset disabled><legend>Where is your project today?</legend><label><input type="radio" name="phase" value="idea" checked><span>I have an idea</span><b aria-hidden="true">↗</b></label><label><input type="radio" name="phase" value="brief"><span>I have a live brief</span><b aria-hidden="true">↗</b></label><label><input type="radio" name="phase" value="partner"><span>I need a production partner</span><b aria-hidden="true">↗</b></label></fieldset><p class="phase-response" id="phase-response" aria-live="polite">A spark, a possibility, a “what if.” Start with what you want people to experience.</p><a class="contact-email" id="email-draft" href="mailto:cale@yarborough.me?subject=An%20idea%20to%20explore">Write to Cale <span aria-hidden="true">↗</span></a><p class="contact-help">Opens your email app with a starting point. You choose what to write and send.</p><div class="direct"><a href="mailto:cale@yarborough.me">cale@yarborough.me</a><a href="tel:+12147629224">214 762 9224</a></div></div></section>
-<section class="archive section" id="gryphus-sheet"><details><summary>From the archive: Gryphus 2026 show sheet <span aria-hidden="true">+</span></summary><div class="archive-inner"><h2>Nine acts. Ten sets.<br>Three days together.</h2><p>April 24–26, 2026, Flat Rock Ranch, Comfort, Texas. Executive Producer: Cale Yarborough.</p><div class="ros">
-    <table>
-      <thead><tr><th>Day</th><th>Call</th><th>Set</th></tr></thead>
-      <tbody>
-        <tr class="head2"><td class="day" rowspan="2">Fri 4/24</td><td class="t">3:00 PM</td><td>Silas Lowe</td></tr>
-        <tr class="head2"><td class="t">6:00 + 8:00 PM</td><td><b>Delvon Lamarr Organ Trio</b>, two sets</td></tr>
-        <tr><td class="day" rowspan="4">Sat 4/25</td><td class="t">11:00 AM</td><td>The Peterson Brothers</td></tr>
-        <tr><td class="t">2:00 PM</td><td>Cilantro Boombox</td></tr>
-        <tr><td class="t">4:30 PM</td><td>Los Juanos</td></tr>
-        <tr><td class="t">7:00 PM</td><td>Ikebe Shakedown</td></tr>
-        <tr class="head2"><td class="day" rowspan="3">Sun 4/26</td><td class="t">11:00 AM</td><td>The Redbearded Strangers</td></tr>
-        <tr class="head2"><td class="t">2:00 PM</td><td>Rat King Cole</td></tr>
-        <tr class="head2"><td class="t">5:30 PM</td><td>Thee Heart Tones</td></tr>
-      </tbody>
-    </table></div><p class="source-note">Transcribed from Gordon’s photograph of the 2026 schedule sign. Delvon Lamarr Organ Trio played twice. The sign itself misprinted the year at the top.</p></div></details></section>
-</main><footer><div><a class="footer-name" href="#top">Cale Yarborough <span aria-hidden="true">↑</span></a><p>Texas, to wherever the idea takes us.</p></div><div><a href="experience.html">Explore Cale’s other side ↗</a><a href="for-cale/">Gordon’s invitation ↗</a><p>A gift concept from Gordon’s team.<br>Illustration is labeled; real work is credited.</p><div id="professional-review" aria-label="Optional design feedback"></div></div></footer><script>window.NOTES_CONFIG={site:"cale-professional-20261004",title:"Cale professional: The Production House",version:"Production House, October 2026",label:"Notes for Gordon"};</script><script src="notes.js"></script><script src="pro.js"></script><script src="contact-draft.js"></script></body></html>
+<header class="booth" id="booth">
+ <a href="#top" class="wordmark" aria-label="Cale Yarborough, home">CY</a>
+ <p class="status mono" aria-hidden="true"><i class="lamp on" id="status-lamp"></i><b id="status-cue">House to half</b><span id="status-word">Standby</span></p>
+ <nav aria-label="Main navigation"><a href="#work">The show</a><a href="#approach">The approach</a><a href="#contact" class="talk">Let’s talk</a></nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top" data-note="Opening">
+ <picture class="sby-shot"><source media="(max-width:640px)" srcset="art/cue/standby-tall.jpg"><img src="art/cue/standby-wide.jpg" alt="A stage manager’s cue light in the dark. The red standby lamp is lit; the green go lamp waits." width="1920" height="1200" fetchpriority="high"></picture>
+ <picture class="go-shot" aria-hidden="true"><source media="(max-width:640px)" srcset="art/cue/go-tall.jpg"><img src="art/cue/go-wide.jpg" alt="" width="1920" height="1200" loading="lazy"></picture>
+ <div class="call">
+  <p class="cue-word mono"><i class="lamp on"></i><span class="sby-text">Standby, everyone</span><span class="go-text">And go</span></p>
+  <h1>Cale<br>Yarborough</h1>
+  <h2>Ideas become <em>places.</em></h2>
+  <p class="ident"><b>Founder and Principal, Maven Collective.</b><span class="mono">Since March 2026</span></p>
+  <p class="disciplines"><span>Experiential strategy</span><span>Creative leadership</span><span>Production, all the way through</span></p>
+  <a class="take" href="#work" id="take"><i class="lamp g"></i>Take the first cue</a>
+  <p class="credit-line mono">Cue light rendered in Blender for this site.</p>
+ </div>
+</section>
+
+<section class="section" id="work" data-note="Selected work">
+ <div class="show">
+  <div class="show-head">
+   <p class="label mono"><i class="lamp on"></i>The calling script</p>
+   <h2 class="big">Built for<br>the moment.</h2>
+   <p class="lede">Different audiences. Different worlds. A throughline of people, purpose and production. Five cues, each one called live.</p>
+  </div>
+  <ol class="cues">
+   <li class="cue live" id="work-1" data-cue="Q1"><span class="q mono">Q 1<span class="yr">2025</span></span><div class="head"><h3>EFC Rome 2025<span class="where">Rome, Italy</span></h3></div><span class="st mono"><i class="lamp"></i><span class="sw">Standby</span><span class="gw">Go</span></span>
+    <div class="body"><h4>Lead producer for The Friedkin Group</h4><p>Two nights around the 2025 European Club Association General Assembly. Cale led partner selection, strategy, creative development and end-to-end production: the opening at Villa Miani, where the new European Football Clubs identity was revealed, and the closing at the Baths of Caracalla with Damiano David. Event delivery by STS Communication; lighting design by Sergio Cattaneo.</p>
+    <p class="links"><a href="https://www.efcfootball.com/en/news/we-are-efc">EFC launch</a><a href="https://glp.de/en/news/news-stories/90-glp-impression-x5-ip-maxx-light-the-baths-of-caracalla-at-the-general-assembly-of-the-european-football-clubs-in-rome">The production, by GLP</a><a href="https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MDc2OTM3NjI0MDg5MTAw">Cale’s Rome highlight</a></p></div></li>
+   <li class="cue live" id="work-2" data-cue="Q2"><span class="q mono">Q 2<span class="yr">2018</span></span><div class="head"><h3>Mr. Mercedes Immersive Experience<span class="where">San Diego Comic-Con</span></h3></div><span class="st mono"><i class="lamp"></i><span class="sw">Standby</span><span class="gw">Go</span></span>
+    <div class="body"><h4>Executive producer at Alchemy</h4><p>A VR escape room, a custom AR adventure and a 6,000-plus square foot set built with the show’s real props. The project, by Double A Labs for AT&amp;T Audience Network, was an Adweek Experiential Awards finalist (2019).</p>
+    <p class="links"><a href="https://www.adweek.com/creativity/adweek-announces-finalists-in-its-inaugural-adweek-experiential-awards/">Adweek finalists</a></p></div></li>
+   <li class="cue live" id="work-3" data-cue="Q3"><span class="q mono">Q 3<span class="yr">2017</span></span><div class="head"><h3>Twitch x Reddit IRL<span class="where">SXSW, Austin</span></h3></div><span class="st mono"><i class="lamp"></i><span class="sw">Standby</span><span class="gw">Go</span></span>
+    <div class="body"><h4>Producer at Alchemy</h4><p>Four days of music, gaming, AMAs and livestreams. Cale produced the venue, talent, experience, staging, AV, security, livestream and sponsors. Artists on the program included Snoop Dogg, Grandmaster Flash and A$AP Mob.</p>
+    <p class="links"><a href="https://blog.twitch.tv/en/2017/03/10/twitch-and-reddit-join-forces-for-sxsw-4af57ee66419/">Twitch announcement</a><a href="https://redditinc.com/news/reddits-heading-to-sxsw">Reddit announcement</a></p></div></li>
+   <li class="cue live" id="work-4" data-cue="Q4"><span class="q mono">Q 4<span class="yr">2016</span></span><div class="head"><h3>IBM Cognitive Studio<span class="where">SXSW, Austin</span></h3></div><span class="st mono"><i class="lamp"></i><span class="sw">Standby</span><span class="gw">Go</span></span>
+    <div class="body"><h4>Producer at George P. Johnson, for IBM</h4><p>A restaurant turned into nine places to meet Watson: apps, games, VR cycling and mixology. 9,210 visitors, reported by GPJ.</p>
+    <p class="links"><a href="https://www.gpj.com/case-study/the-ibm-cognitive-studio-at-sxsw/">GPJ case study</a></p></div></li>
+   <li class="cue live" id="work-5" data-cue="Q5"><span class="q mono">Q 5<span class="yr">2026</span></span><div class="head"><h3>Gryphus Music Festival<span class="where">Comfort, Texas</span></h3></div><span class="st mono"><i class="lamp"></i><span class="sw">Standby</span><span class="gw">Go</span></span>
+    <div class="body"><h4>Executive Producer</h4><p>A friend’s ranch party became a three-day gathering in the Hill Country. The 2026 program brought together nine acts and ten sets, with music, food, camping and outdoor experiences.</p>
+    <p class="links"><a href="#gryphus-sheet">The 2026 show sheet</a></p>
+    <figure class="evidence"><img src="art/real/schedule-2026.jpg" alt="Gordon’s photograph of the actual Gryphus 2026 schedule sign" loading="lazy"><figcaption>The real 2026 schedule sign. Photo: Gordon Bellamy.</figcaption></figure></div></li>
+  </ol>
+ </div>
+ <p class="note">Roles are drawn from <a href="https://www.linkedin.com/in/caleyarborough/" target="_blank" rel="noopener">Cale’s public profile</a>. Each project links to its own evidence. These are team achievements, with Cale’s role stated alongside the work.</p>
+</section>
+
+<section class="section" id="approach" data-note="Approach">
+ <div class="approach">
+  <div>
+   <p class="label mono"><i class="lamp"></i>The approach</p>
+   <h2 class="big">The right people.<br>The whole picture.</h2>
+   <p class="term">A stage manager calls every cue in three words: warning, standby, go. Cale’s way of working moves the same way.</p>
+  </div>
+  <ol class="calls">
+   <li><span class="word mono w1"><i class="lamp"></i>Warning</span><div><h3>Start with the why.</h3><p>What should someone feel, do or remember? Shape the strategy and the experience around that.</p></div></li>
+   <li><span class="word mono w2"><i class="lamp on"></i>Standby</span><div><h3>Build the collective.</h3><p>Bring the right creative, technical and production people into the room. Give them a clear direction and the room to do good work.</p></div></li>
+   <li><span class="word mono w3"><i class="lamp g on"></i>Go</span><div><h3>Hold it together.</h3><p>Connect the big idea to the small details: show flow, partners, budgets, operations and the moment it all becomes live.</p></div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="section human" data-note="Gryphus and friendship">
+ <figure><img src="art/real/gordon-and-cale-2026.webp" alt="Gordon and Cale together at Gryphus in 2026" loading="lazy"><figcaption>Gordon and Cale at Gryphus, 2026.</figcaption></figure>
+ <div>
+  <p class="label mono"><i class="lamp g on"></i>The people are the point</p>
+  <h2 class="big">Some things<br>start with<br>a friend.</h2>
+  <p>Gryphus is one of them. A gathering in the Hill Country, built around music, the outdoors and being there together.</p>
+  <details class="keepsake"><summary><i class="lamp g"></i>Open a little piece of Gryphus</summary>
+   <div class="inner"><img src="art/real/cale-2027-mark.jpg" alt="Cale’s Gryphus mark, a bird passing across an orange sun" loading="lazy"><div><p>Cale’s own mark for Gryphus 2027.</p><blockquote>“Ride the hills. Hear the music.”</blockquote><p class="help"><a href="#gryphus-sheet">See the 2026 show sheet ↓</a></p></div></div>
+  </details>
+ </div>
+</section>
+
+<section class="section" id="career" data-note="Career">
+ <div class="career-wrap">
+  <div><p class="label mono"><i class="lamp"></i>Crew history</p><h2 class="big">A practiced<br>perspective.</h2><p class="lede">Experience across creative production, brand experiences and operations.</p></div>
+  <div class="crew">
+   <div class="credit now"><span class="mono">2026 to now</span><div><h3>Maven Collective</h3><p class="role">Founder and Principal</p></div><p></p></div>
+   <div class="credit"><span class="mono">2023 to 2026</span><div><h3>The Friedkin Group</h3><p class="role">Senior Manager, Special Projects; then Director of Operations</p></div><p>EFC Rome 2025, among special projects</p></div>
+   <div class="credit"><span class="mono">2022 to 2023</span><div><h3>Forefront Networks</h3><p class="role">VP, Experiential Services</p></div><p>Selected programs from his portfolio: Austin Trail of Lights, UT Bevo Blvd., Austin Gamblers Fan Fest, Live in the Vineyard, Elevation Beaver Creek, Saucony House, Lucchese</p></div>
+   <div class="credit"><span class="mono">2021 to 2022</span><div><h3>PRA</h3><p class="role">Regional Director of Events</p></div><p></p></div>
+   <div class="credit"><span class="mono">2017 to 2021</span><div><h3>Alchemy</h3><p class="role">Senior Producer</p></div><p>Mr. Mercedes at Comic-Con; Twitch x Reddit IRL at SXSW</p></div>
+   <div class="credit"><span class="mono">2014 to 2017</span><div><h3>George P. Johnson</h3><p class="role">Producer, Integrated Experience Marketing</p></div><p>IBM Cognitive Studio at SXSW; <a href="https://www.gpj.com/case-study/tedibm/">TED@IBM</a> (October 2015)</p></div>
+   <div class="credit"><span class="mono">2012 to 2014</span><div><h3>Qples</h3><p class="role">Director of Marketing and Events</p></div><p>Led the app’s UX and UI concept and development through launch, and built the customer support function</p></div>
+   <div class="credit"><span class="mono">2009 to 2012</span><div><h3>Canonball Creative</h3><p class="role">Head of Projects and Client Services</p></div><p></p></div>
+   <div class="credit"><span class="mono">2005 to 2008</span><div><h3>Gulf States Toyota</h3><p class="role">Events and Marketing Manager</p></div><p>Regional experiential programs across five states</p></div>
+   <div class="credit"><span class="mono">SXSW</span><div><h3>WAVE XR launch</h3><p class="role">Executive Producer</p></div><p>Year not confirmed</p></div>
+  </div>
+ </div>
+ <p class="note">Career dates and roles: <a href="https://www.linkedin.com/in/caleyarborough/details/experience/" target="_blank" rel="noopener">Cale’s public experience record</a>. WAVE XR launch is supported by Gordon’s firsthand knowledge; year unconfirmed.</p>
+</section>
+
+<section class="section contact" id="contact" data-note="Contact">
+ <picture aria-hidden="true"><source media="(max-width:640px)" srcset="art/cue/go-tall.jpg"><img src="art/cue/go-wide.jpg" alt="" loading="lazy" width="1920" height="1200"></picture>
+ <div>
+  <p class="label mono"><i class="lamp g on"></i>Your cue</p>
+  <h2 class="big">What are<br>you imagining?</h2>
+  <p class="lede">An early idea is a perfectly good place to start.</p>
+ </div>
+ <div class="inquiry">
+  <fieldset disabled><legend class="mono">Where is your project today?</legend>
+   <label class="choice"><input type="radio" name="phase" value="idea" checked><span>I have an idea</span></label>
+   <label class="choice"><input type="radio" name="phase" value="brief"><span>I have a live brief</span></label>
+   <label class="choice"><input type="radio" name="phase" value="partner"><span>I need a production partner</span></label>
+  </fieldset>
+  <p class="phase-response" id="phase-response" aria-live="polite">A spark, a possibility, a “what if.” Start with what you want people to experience.</p>
+  <a class="write" id="email-draft" href="mailto:cale@yarborough.me?subject=An%20idea%20to%20explore">Write to Cale <span aria-hidden="true">↗</span></a>
+  <p class="help">Opens your email app with a starting point. You choose what to write and send.</p>
+  <p class="direct"><a href="mailto:cale@yarborough.me">cale@yarborough.me</a><a href="tel:+12147629224">214 762 9224</a></p>
+ </div>
+</section>
+
+<section class="section archive" id="gryphus-sheet"><details><summary><i class="lamp g"></i>From the archive: Gryphus 2026 show sheet <b>Run of show</b></summary>
+ <div class="archive-inner"><div><h2 class="big">Nine acts.<br>Ten sets.<br>Three days together.</h2><p class="meta">April 24 to 26, 2026, Flat Rock Ranch, Comfort, Texas. Executive Producer: Cale Yarborough.</p><p class="note">Transcribed from Gordon’s photograph of the 2026 schedule sign. Delvon Lamarr Organ Trio played twice. The sign itself misprinted the year at the top.</p></div>
+ <table>
+  <thead><tr><th scope="col">Day</th><th scope="col">Call</th><th scope="col">Set</th></tr></thead>
+  <tbody>
+   <tr><td class="day" rowspan="2">Fri 4/24</td><td class="t">3:00 PM</td><td>Silas Lowe</td></tr>
+   <tr><td class="t">6:00 + 8:00 PM</td><td><b>Delvon Lamarr Organ Trio</b>, two sets</td></tr>
+   <tr><td class="day" rowspan="4">Sat 4/25</td><td class="t">11:00 AM</td><td>The Peterson Brothers</td></tr>
+   <tr><td class="t">2:00 PM</td><td>Cilantro Boombox</td></tr>
+   <tr><td class="t">4:30 PM</td><td>Los Juanos</td></tr>
+   <tr><td class="t">7:00 PM</td><td>Ikebe Shakedown</td></tr>
+   <tr><td class="day" rowspan="3">Sun 4/26</td><td class="t">11:00 AM</td><td>The Redbearded Strangers</td></tr>
+   <tr><td class="t">2:00 PM</td><td>Rat King Cole</td></tr>
+   <tr><td class="t">5:30 PM</td><td>Thee Heart Tones</td></tr>
+  </tbody>
+ </table></div></details></section>
+</main>
+
+<footer>
+ <div><a class="fname" href="#top">Cale Yarborough <span aria-hidden="true">↑</span></a><p>Texas, to wherever the idea takes us.</p></div>
+ <div class="out"><a href="experience.html">Explore Cale’s other side ↗</a><a href="for-cale/">Gordon’s invitation ↗</a><p>A gift concept from Gordon’s team.<br>Illustration is labeled; real work is credited.</p><div id="professional-review" data-notes-dock aria-label="Optional design feedback"></div></div>
+</footer>
+<script>window.NOTES_CONFIG={site:"cale-professional-20261004",title:"Cale professional: Calling the Show",version:"Calling the Show, December 2026",label:"Notes for Gordon"};</script>
+<script src="notes.js"></script><script src="pro.js"></script><script src="contact-draft.js"></script>
+<script>
+(()=>{
+ const booth=document.getElementById('booth'),hero=document.getElementById('top');
+ const sLamp=document.getElementById('status-lamp'),sCue=document.getElementById('status-cue'),sWord=document.getElementById('status-word');
+ const cues=[...document.querySelectorAll('.cue')];
+ cues.forEach(c=>c.classList.remove('live'));
+ function setStatus(cue,word,green){sCue.textContent=cue;sWord.textContent=word;sLamp.className='lamp on'+(green?' g':'')}
+ let last=null;
+ function tick(){
+  const y=scrollY,h=hero.offsetHeight;
+  booth.classList.toggle('solid',y>h*.6);
+  hero.classList.toggle('called',y>h*.22);
+  const line=innerHeight*.62;let current=null;
+  cues.forEach(c=>{const r=c.getBoundingClientRect();if(r.top<line){c.classList.add('live');current=c}});
+  if(current){if(current!==last){setStatus(current.dataset.cue,'Go',true);last=current}}
+  else if(y>h*.22){if(last!=='hero'){setStatus('Q1','Standby',false);last='hero'}}
+  else if(last!=='top'){setStatus('House to half','Standby',false);last='top'}
+ }
+ document.getElementById('take').addEventListener('click',()=>hero.classList.add('called'));
+ addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
+})();
+</script>
+</body></html>
